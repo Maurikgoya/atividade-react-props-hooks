@@ -1,8 +1,26 @@
-﻿
+﻿import { useEffect, useState } from "react";
+
 function Tarefa() {
+  const [completed, setCompleted] = useState(false);
+  const [tarefa, setTarefa] = useState("");
+
+  useEffect(() => {
+    if (completed) {
+      setTarefa("Parabéns vc completou a tarefa!");
+    } else {
+      setTarefa("");
+    }
+  }, [completed]);
+
   return (
-    <div>Componente Tarefa</div>
-  )
+    <>
+      <h1>Componente Tarefa</h1>
+      <h3>{tarefa}</h3>
+      <button onClick={() => setCompleted(!completed)}>
+        {completed ? "Desfazer" : "Concluir"}
+      </button>
+    </>
+  );
 }
 
-export default Tarefa
+export default Tarefa;
